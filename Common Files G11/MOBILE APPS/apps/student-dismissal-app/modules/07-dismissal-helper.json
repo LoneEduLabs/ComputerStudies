@@ -1,0 +1,454 @@
+{
+ "id": "d7",
+ "number": 7,
+ "title": "Dismissal Helper",
+ "icon": "bot",
+ "week": 3,
+ "summary": "Teach a helper that answers common dismissal questions from keywords, with no secret keys in the browser.",
+ "skills": [
+  "Keywords and rules",
+  "Conditions",
+  "Responsible AI"
+ ],
+ "screens": [
+  {
+   "id": "helper",
+   "name": "Dismissal Helper"
+  }
+ ],
+ "startScreen": "helper",
+ "tools": [
+  "header",
+  "text",
+  "chat"
+ ],
+ "listCollection": null,
+ "subjectCards": false,
+ "formScreen": null,
+ "builtinHome": false,
+ "steps": [
+  {
+   "id": "d7-s1",
+   "title": "Add the header",
+   "screen": "helper",
+   "objective": "Start the Dismissal Helper screen with a title bar.",
+   "concept": "A header sits at the top of a screen and tells people where they are.",
+   "expected": "A title bar appears at the top of the phone.",
+   "do": {
+    "k": "drag",
+    "tool": "header",
+    "zone": "header",
+    "n": 1
+   },
+   "expect": [
+    {
+     "type": "header",
+     "zone": "header",
+     "min": 1,
+     "label": "A Header sits in the Header zone of Dismissal Helper",
+     "fail": "Drag the Header tool onto the glowing Header zone."
+    }
+   ],
+   "hints": [
+    "Find the glowing Header tool in the toolbox on the left.",
+    "Drag it onto the glowing Header zone of the phone.",
+    "On a touch screen: tap Header, then tap the glowing Header zone."
+   ]
+  },
+  {
+   "id": "d7-s2",
+   "title": "Name your screen",
+   "screen": "helper",
+   "objective": "Give the screen a clear title.",
+   "concept": "The header will say “Dismissal Helper”. A clear title means nobody gets lost.",
+   "expected": "The header reads “Dismissal Helper”.",
+   "do": {
+    "k": "edit",
+    "type": "header",
+    "text": "Dismissal Helper"
+   },
+   "expect": [
+    {
+     "type": "header",
+     "text": "Dismissal Helper",
+     "label": "The header says exactly: Dismissal Helper"
+    }
+   ],
+   "hints": [
+    "Click the header on the phone to select it.",
+    "Edit Text content in the Properties panel.",
+    "Type exactly: Dismissal Helper"
+   ],
+   "styles": [
+    {
+     "target": {
+      "type": "header",
+      "text": "Dismissal Helper"
+     },
+     "set": {
+      "preset": "gradient"
+     },
+     "screen": "helper"
+    }
+   ]
+  },
+  {
+   "id": "d7-s3",
+   "title": "Add an honest note",
+   "screen": "helper",
+   "objective": "Say what the helper can and cannot do.",
+   "concept": "A helper only knows the rules you teach it. A short note sends students to the school office for anything else.",
+   "expected": "Your note appears under the header.",
+   "do": {
+    "k": "cmd",
+    "cmds": [
+     "ADD TEXT \"Dismissal help only. Ask the school office for anything else.\""
+    ],
+    "allow": [
+     "ADD TEXT"
+    ],
+    "free": false,
+    "select": null
+   },
+   "expect": [
+    {
+     "type": "text",
+     "text": "Dismissal help only. Ask the school office for anything else.",
+     "label": "The message is exactly: Dismissal help only. Ask the school office for anything else."
+    }
+   ],
+   "hints": [
+    "ADD TEXT adds a line of text.",
+    "Put the text inside straight quotation marks.",
+    "Copy the command from the step card exactly, then press Run Commands."
+   ],
+   "styles": [
+    {
+     "target": {
+      "type": "text",
+      "text": "Dismissal help only. Ask the school office for anything else."
+     },
+     "set": {
+      "fg": "#064F47"
+     },
+     "screen": "helper"
+    }
+   ]
+  },
+  {
+   "id": "d7-s4",
+   "title": "Add the chat helper",
+   "screen": "helper",
+   "objective": "Place the chat component.",
+   "concept": "The chat shows a conversation. When someone asks a question, the helper looks for keywords in rules. Your rules come first.",
+   "expected": "A chat panel appears in the Body zone.",
+   "do": {
+    "k": "drag",
+    "tool": "chat",
+    "zone": "body",
+    "n": 1
+   },
+   "expect": [
+    {
+     "type": "chat",
+     "zone": "body",
+     "min": 1,
+     "label": "A Chat helper sits in the Body zone of Dismissal Helper",
+     "fail": "Drag the Chat helper tool onto the glowing Body zone."
+    }
+   ],
+   "hints": [
+    "Find the glowing Chat helper tool in the toolbox on the left.",
+    "Drag it onto the glowing Body zone of the phone.",
+    "On a touch screen: tap Chat helper, then tap the glowing Body zone."
+   ]
+  },
+  {
+   "id": "d7-s5",
+   "title": "Teach your first rule",
+   "screen": "helper",
+   "objective": "Give the helper keywords and an answer.",
+   "concept": "ADD RULE needs keywords (separated by commas) and a reply. When a question contains a keyword, the helper sends the reply.",
+   "expected": "The chat panel shows 1 rule.",
+   "do": {
+    "k": "cmd",
+    "cmds": [
+     "ADD RULE \"time,late,early\" REPLY \"Send your request before 9:00 am on the day you need to leave.\""
+    ],
+    "allow": [
+     "ADD RULE"
+    ],
+    "free": false,
+    "select": null
+   },
+   "expect": [
+    {
+     "type": "chat",
+     "len": {
+      "rules": 1
+     },
+     "label": "The helper has at least 1 rule"
+    }
+   ],
+   "hints": [
+    "ADD RULE \"keywords\" REPLY \"answer\".",
+    "Both parts go inside quotation marks.",
+    "Copy the command from the step card exactly, then press Run Commands."
+   ]
+  },
+  {
+   "id": "d7-s6",
+   "title": "Teach two more rules",
+   "screen": "helper",
+   "objective": "Make the helper more useful.",
+   "concept": "Each rule covers one common question: the gate slip and who may collect a student.",
+   "expected": "The chat panel shows 3 rules.",
+   "do": {
+    "k": "cmd",
+    "cmds": [
+     "ADD RULE \"slip,gate\" REPLY \"Open Dismissal Slip and show it to the guard at the gate.\"",
+     "ADD RULE \"pickup,collect,parent\" REPLY \"Only a person on your Pickup List can collect you.\""
+    ],
+    "allow": [
+     "ADD RULE"
+    ],
+    "free": false,
+    "select": null
+   },
+   "expect": [
+    {
+     "type": "chat",
+     "len": {
+      "rules": 3
+     },
+     "label": "The helper has at least 3 rules"
+    }
+   ],
+   "hints": [
+    "Two ADD RULE lines, one per line.",
+    "Put the text inside straight quotation marks.",
+    "Copy the command from the step card exactly, then press Run Commands."
+   ]
+  },
+  {
+   "id": "d7-style",
+   "title": "Final style check: every colour, border, shadow and style",
+   "screen": "helper",
+   "objective": "Give your screens the same colours, shapes and shadows as the model app.",
+   "concept": "Colours were chosen while you built each element. Now finish the whole look: every colour, background, border, corner, shadow and text style below must match the model app you tried at the start. Items you already set show a tick.",
+   "expected": "Your screens look exactly like the model app.",
+   "hints": [
+    "Click the element on the phone first. The style box (Choose colours, borders and corners) opens by itself.",
+    "Follow the sub-steps one by one: each says which row to use and which option to click. The red dot shows where.",
+    "Text alignment and weight are in the Properties panel (right) under “Text and layout”."
+   ],
+   "do": {
+    "k": "style",
+    "acts": [
+     {
+      "target": {
+       "type": "header",
+       "text": "Dismissal Helper"
+      },
+      "set": {
+       "preset": "gradient",
+       "sh": "medium"
+      },
+      "screen": "helper"
+     },
+     {
+      "target": {
+       "type": "text",
+       "text": "Dismissal help only. Ask the school office for anything else."
+      },
+      "set": {
+       "fg": "#064F47",
+       "al": "center",
+       "fw": "bold"
+      },
+      "screen": "helper"
+     }
+    ]
+   },
+   "expect": []
+  },
+  {
+   "id": "d7-s7",
+   "title": "Run and talk to your helper",
+   "screen": "helper",
+   "objective": "Ask a question that matches a rule, then one it does not know.",
+   "concept": "The helper uses your rules first. If nothing matches it says it does not know.",
+   "expected": "The helper answers with your rule and then admits what it does not know.",
+   "do": {
+    "k": "custom",
+    "allow": []
+   },
+   "expect": [
+    {
+     "t": "flag",
+     "name": "ran"
+    },
+    {
+     "t": "flag",
+     "name": "chatMatched",
+     "label": "The helper used a rule that YOU taught it",
+     "fail": "In the running app ask a question that contains one of your keywords, for example: Where do I show my slip?"
+    },
+    {
+     "t": "flag",
+     "name": "chatUnknown",
+     "label": "You asked something the helper does not know",
+     "fail": "Ask a question with none of your keywords, for example: What is for lunch?"
+    }
+   ],
+   "subs": [
+    {
+     "t": "Press Run Project in the top bar",
+     "hot": [
+      "topRun"
+     ],
+     "done": {
+      "any": [
+       {
+        "run": true
+       },
+       {
+        "flag": "chatMatched"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Ask a question with one of your keywords (for example: Where do I show my slip?)",
+     "hot": [
+      "runChat"
+     ],
+     "done": {
+      "flag": "chatMatched"
+     }
+    },
+    {
+     "t": "Now ask something it does not know (for example: What is for lunch?)",
+     "hot": [
+      "runChat"
+     ],
+     "done": {
+      "flag": "chatUnknown"
+     }
+    }
+   ],
+   "hints": [
+    "Press Run Project and watch the demo.",
+    "Type a question that contains one of your keywords and tap Send.",
+    "Then ask something unrelated and see how the helper responds."
+   ]
+  }
+ ],
+ "objectives": [
+  "Teach a helper keywords and replies about dismissal.",
+  "See how a rule-based helper decides what to answer.",
+  "Learn why a helper should say what it does not know."
+ ],
+ "mcqs": [
+  {
+   "q": "How does a rule-based helper choose its reply?",
+   "a": [
+    "It looks for keywords from its rules in the question",
+    "It reads the student’s mind",
+    "It picks a random reply",
+    "It always gives the same reply"
+   ],
+   "why": "Each rule links keywords to one reply."
+  },
+  {
+   "q": "Why can one rule have several keywords, such as \"slip,gate\"?",
+   "a": [
+    "Different words can lead to the same answer",
+    "To make the reply longer",
+    "To change the colour",
+    "Because one keyword is not allowed"
+   ],
+   "why": "People ask the same question in different ways."
+  },
+  {
+   "q": "What should a helper do when no rule matches?",
+   "a": [
+    "Say honestly that it does not know",
+    "Make up an answer",
+    "Close the app",
+    "Delete the question"
+   ],
+   "why": "An honest “I don’t know” is safer than a wrong answer."
+  },
+  {
+   "q": "Why does this helper need no secret API key?",
+   "a": [
+    "Its answers come from rules stored in the app",
+    "It sends questions to a secret server",
+    "It never answers",
+    "Keys are only for colours"
+   ],
+   "why": "Rules run in the browser, so no secret has to be hidden."
+  },
+  {
+   "q": "Why add the note “Ask the school office for anything else”?",
+   "a": [
+    "It tells students where to get help the helper cannot give",
+    "It fills empty space",
+    "It makes the chat faster",
+    "It saves a request"
+   ],
+   "why": "Responsible apps are clear about their limits."
+  }
+ ],
+ "flowchart": "flowcharts/d7.json",
+ "reference": {
+  "screens": {
+   "helper": [
+    {
+     "id": "header-67",
+     "type": "header",
+     "zone": "header",
+     "text": "Dismissal Helper",
+     "action": null,
+     "link": null,
+     "preset": "gradient",
+     "sh": "medium"
+    },
+    {
+     "id": "text-68",
+     "type": "text",
+     "zone": "body",
+     "text": "Dismissal help only. Ask the school office for anything else.",
+     "action": null,
+     "link": null,
+     "fg": "#064F47",
+     "al": "center",
+     "fw": "bold"
+    },
+    {
+     "id": "chat-69",
+     "type": "chat",
+     "zone": "body",
+     "text": "Dismissal helper",
+     "action": null,
+     "link": null,
+     "rules": [
+      {
+       "k": "time,late,early",
+       "r": "Send your request before 9:00 am on the day you need to leave."
+      },
+      {
+       "k": "slip,gate",
+       "r": "Open Dismissal Slip and show it to the guard at the gate."
+      },
+      {
+       "k": "pickup,collect,parent",
+       "r": "Only a person on your Pickup List can collect you."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

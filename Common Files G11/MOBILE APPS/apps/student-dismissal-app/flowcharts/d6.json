@@ -1,0 +1,159 @@
+{
+ "module": "d6",
+ "title": "Pickup Person",
+ "subtitle": "A form that saves who may collect the student, then lists them.",
+ "nodes": [
+  {
+   "id": "start",
+   "type": "start",
+   "label": "Start Module 6"
+  },
+  {
+   "id": "a",
+   "type": "manual",
+   "label": "Drag a Header, type: Pickup Person",
+   "step": [
+    "d6-s1",
+    "d6-s2"
+   ]
+  },
+  {
+   "id": "b",
+   "type": "input",
+   "label": "Commands: ADD INPUT \"Pickup person name\" and \"Mobile number\"",
+   "step": [
+    "d6-s3",
+    "d6-s4"
+   ]
+  },
+  {
+   "id": "c",
+   "type": "input",
+   "label": "Command: ADD CHOICE \"Relation\" OPTIONS \"Father ... Driver\"",
+   "note": "A drop-down list gives clean data.",
+   "step": "d6-s5"
+  },
+  {
+   "id": "d",
+   "type": "input",
+   "label": "Commands: ADD BUTTON \"Save Pickup Person\" and SET ACTION ... SAVE \"pickups\"",
+   "step": "d6-s6"
+  },
+  {
+   "id": "e",
+   "type": "process",
+   "label": "Create the Pickup List screen: NAVIGATE TO, ADD HEADER, drag a List",
+   "step": [
+    "d6-s7",
+    "d6-s8",
+    "d6-s9"
+   ]
+  },
+  {
+   "id": "f",
+   "type": "input",
+   "label": "Command: LINK BUTTON \"Save Pickup Person\" TO \"Pickup List\"",
+   "step": "d6-s10"
+  },
+  {
+   "id": "g",
+   "type": "process",
+   "label": "Style both screens",
+   "step": "d6-style"
+  },
+  {
+   "id": "h",
+   "type": "subprocess",
+   "label": "Run Project and save a pickup person",
+   "step": "d6-s11"
+  },
+  {
+   "id": "q",
+   "type": "decision",
+   "label": "Are name, mobile and relation all filled in?"
+  },
+  {
+   "id": "msg",
+   "type": "display",
+   "label": "Message: Please fill in the missing field",
+   "rowWith": "q"
+  },
+  {
+   "id": "db",
+   "type": "data",
+   "label": "Save the record in \"pickups\""
+  },
+  {
+   "id": "v",
+   "type": "display",
+   "label": "Pickup List shows every saved person"
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "label": "Module 6 complete: take the quiz"
+  }
+ ],
+ "edges": [
+  {
+   "from": "start",
+   "to": "a"
+  },
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "d"
+  },
+  {
+   "from": "d",
+   "to": "e"
+  },
+  {
+   "from": "e",
+   "to": "f"
+  },
+  {
+   "from": "f",
+   "to": "g"
+  },
+  {
+   "from": "g",
+   "to": "h"
+  },
+  {
+   "from": "h",
+   "to": "q"
+  },
+  {
+   "from": "q",
+   "to": "db",
+   "label": "Yes"
+  },
+  {
+   "from": "q",
+   "to": "msg",
+   "label": "No"
+  },
+  {
+   "from": "msg",
+   "to": "h",
+   "route": "loop",
+   "side": "right"
+  },
+  {
+   "from": "db",
+   "to": "v"
+  },
+  {
+   "from": "v",
+   "to": "end"
+  }
+ ]
+}

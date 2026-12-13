@@ -1,0 +1,371 @@
+{
+ "id": "student-dismissal-app",
+ "title": "Student Dismissal App",
+ "icon": "calendar",
+ "appName": "STUDENT DISMISSAL APP",
+ "lockModules": false,
+ "description": "An eight-module school app: a student saves their SID, name and grade, sends a dismissal request with a calendar date, time and reason, shows a gate slip, saves pickup people, asks a dismissal helper and checks gate safety.",
+ "homeStats": [
+  {
+   "label": "Requests sent",
+   "coll": "dismissals",
+   "mode": "count"
+  },
+  {
+   "label": "Profiles saved",
+   "coll": "students",
+   "mode": "count"
+  },
+  {
+   "label": "Pickup people",
+   "coll": "pickups",
+   "mode": "count"
+  }
+ ],
+ "collections": [
+  {
+   "id": "students",
+   "label": "Student profiles saved"
+  },
+  {
+   "id": "dismissals",
+   "label": "Dismissal requests sent"
+  },
+  {
+   "id": "pickups",
+   "label": "Pickup people saved"
+  },
+  {
+   "id": "chats",
+   "label": "Questions asked"
+  },
+  {
+   "id": "safety",
+   "label": "Safety checks done"
+  }
+ ],
+ "badges": [
+  {
+   "id": "first-drop",
+   "name": "First Drop",
+   "icon": "box",
+   "desc": "Placed a component with drag and drop.",
+   "rule": {
+    "r": "stat",
+    "stat": "drops",
+    "gte": 1
+   }
+  },
+  {
+   "id": "command-rookie",
+   "name": "Command Rookie",
+   "icon": "terminal",
+   "desc": "Ran your first command.",
+   "rule": {
+    "r": "stat",
+    "stat": "commandsOk",
+    "gte": 1
+   }
+  },
+  {
+   "id": "navigator",
+   "name": "Navigator",
+   "icon": "link",
+   "desc": "Moved between screens with NAVIGATE TO.",
+   "rule": {
+    "r": "stat",
+    "stat": "navs",
+    "gte": 1
+   }
+  },
+  {
+   "id": "command-pro",
+   "name": "Command Pro",
+   "icon": "code",
+   "desc": "Ran 10 successful commands.",
+   "rule": {
+    "r": "stat",
+    "stat": "commandsOk",
+    "gte": 10
+   }
+  },
+  {
+   "id": "halfway",
+   "name": "Halfway There",
+   "icon": "target",
+   "desc": "Passed half the steps of a module.",
+   "rule": {
+    "r": "half"
+   }
+  },
+  {
+   "id": "clean-coder",
+   "name": "Clean Coder",
+   "icon": "star",
+   "desc": "Passed 5 steps without using a hint.",
+   "rule": {
+    "r": "hintfree",
+    "gte": 5
+   }
+  },
+  {
+   "id": "colour-artist",
+   "name": "Colour Artist",
+   "icon": "palette",
+   "desc": "Chose your own colours for an element.",
+   "rule": {
+    "r": "colours"
+   }
+  },
+  {
+   "id": "d-welcome",
+   "name": "Welcome Designer",
+   "icon": "star",
+   "desc": "Completed Module 1: Welcome Screen.",
+   "rule": {
+    "r": "module",
+    "id": "d1"
+   }
+  },
+  {
+   "id": "d-details",
+   "name": "Form Builder",
+   "icon": "user",
+   "desc": "Completed Module 2: Student Details.",
+   "rule": {
+    "r": "module",
+    "id": "d2"
+   }
+  },
+  {
+   "id": "d-request",
+   "name": "Request Maker",
+   "icon": "calendar",
+   "desc": "Completed Module 3: Dismissal Request.",
+   "rule": {
+    "r": "module",
+    "id": "d3"
+   }
+  },
+  {
+   "id": "d-list",
+   "name": "List Keeper",
+   "icon": "list",
+   "desc": "Completed Module 4: My Requests.",
+   "rule": {
+    "r": "module",
+    "id": "d4"
+   }
+  },
+  {
+   "id": "d-slip",
+   "name": "Slip Designer",
+   "icon": "check",
+   "desc": "Completed Module 5: Dismissal Slip.",
+   "rule": {
+    "r": "module",
+    "id": "d5"
+   }
+  },
+  {
+   "id": "d-pickup",
+   "name": "Pickup Planner",
+   "icon": "user",
+   "desc": "Completed Module 6: Pickup Person.",
+   "rule": {
+    "r": "module",
+    "id": "d6"
+   }
+  },
+  {
+   "id": "d-helper",
+   "name": "Helper Trainer",
+   "icon": "bot",
+   "desc": "Completed Module 7: Dismissal Helper.",
+   "rule": {
+    "r": "module",
+    "id": "d7"
+   }
+  },
+  {
+   "id": "d-safety",
+   "name": "Gate Guardian",
+   "icon": "shield",
+   "desc": "Completed Module 8: Gate Safety.",
+   "rule": {
+    "r": "module",
+    "id": "d8"
+   }
+  },
+  {
+   "id": "d-app",
+   "name": "App Builder",
+   "icon": "rocket",
+   "desc": "Completed every module of the Student Dismissal App.",
+   "rule": {
+    "r": "modules",
+    "gte": 8
+   }
+  }
+ ],
+ "kb": {
+  "calendar": {
+   "weekend": [
+    5,
+    6
+   ]
+  },
+  "assistant": [
+   {
+    "k": "time,late,early,when",
+    "r": "Send your request before 9:00 am on the day you need to leave."
+   },
+   {
+    "k": "slip,gate,guard",
+    "r": "Open Dismissal Slip and show it to the guard at the gate."
+   },
+   {
+    "k": "pickup,collect,parent,driver",
+    "r": "Only a person on your Pickup List can collect you."
+   },
+   {
+    "k": "cancel,change,wrong",
+    "r": "Tell the school office straight away if your plans change."
+   },
+   {
+    "k": "weekend,friday,saturday",
+    "r": "School is closed on Friday and Saturday, so those days cannot be picked."
+   }
+  ],
+  "scenarios": [
+   {
+    "q": "A stranger at the gate says: “Your mum sent me to collect you.” What do you do?",
+    "opts": [
+     "Go with them",
+     "Stay inside and tell the guard or a teacher",
+     "Walk home alone"
+    ],
+    "ans": 1,
+    "why": "Only people on your Pickup List may collect you."
+   },
+   {
+    "q": "Your pickup person is 20 minutes late. What is safest?",
+    "opts": [
+     "Wait inside the school and tell the office",
+     "Wait outside on the street",
+     "Get a lift with an older student"
+    ],
+    "ans": 0,
+    "why": "The school keeps you safe until an approved person arrives."
+   },
+   {
+    "q": "You have a dismissal slip. Who should see it before you leave?",
+    "opts": [
+     "Nobody",
+     "Your friends",
+     "The guard at the gate"
+    ],
+    "ans": 2,
+    "why": "The guard checks that your early dismissal was approved."
+   },
+   {
+    "q": "A friend asks you to put their uncle on your pickup list. What do you do?",
+    "opts": [
+     "Add him to help your friend",
+     "Say no: only your family decides your pickup list",
+     "Add him without telling anyone"
+    ],
+    "ans": 1,
+    "why": "Your pickup list is only for people your family trusts."
+   },
+   {
+    "q": "Your plans change and you no longer need to leave early. What is best?",
+    "opts": [
+     "Tell the school office so the request is cancelled",
+     "Do nothing",
+     "Give your slip to a friend"
+    ],
+    "ans": 0,
+    "why": "Keeping records correct helps the school know where every student is."
+   }
+  ]
+ },
+ "modules": [
+  "modules/01-welcome.json",
+  "modules/02-student-details.json",
+  "modules/03-dismissal-request.json",
+  "modules/04-my-requests.json",
+  "modules/05-dismissal-slip.json",
+  "modules/06-pickup-person.json",
+  "modules/07-dismissal-helper.json",
+  "modules/08-gate-safety.json"
+ ],
+ "intro": "The Student Dismissal App lets a student ask to leave school early. You build the welcome screen, a form for the student ID, name and grade, a request form with a calendar, a list of requests, a slip to show at the school gate, a list of people who may collect you, a dismissal helper and a gate safety check.",
+ "goals": [
+  "Build a real form-based app that saves and shows information.",
+  "Learn how a calendar, a time picker and drop-down lists collect clean data.",
+  "Understand how saved records can be linked together.",
+  "Finish with an app you can package and publish to Google Play."
+ ],
+ "studentWill": [
+  "Create a form for the student’s SID, name and grade.",
+  "Add a calendar that picks the date and fills in the day.",
+  "Choose a time, write a reason and submit a dismissal request.",
+  "See every request in a list and view the newest one as a gate slip.",
+  "Save the people allowed to collect you, teach a dismissal helper and run a gate safety check."
+ ],
+ "styleSubsteps": false,
+ "practice": false,
+ "linkStep": false,
+ "propStep": false,
+ "lockStatus": false,
+ "exactSteps": true,
+ "demo": {
+  "students": [
+   {
+    "title": "Aisha Khan",
+    "fields": {
+     "Student ID (SID)": "20481",
+     "Student name": "Aisha Khan",
+     "Grade": "Grade 8"
+    }
+   }
+  ],
+  "dismissals": [
+   {
+    "title": "Aisha Khan",
+    "date": "@d+1",
+    "fields": {
+     "Student ID (SID)": "20481",
+     "Student name": "Aisha Khan",
+     "Grade": "Grade 8",
+     "Dismissal date": "@d+1",
+     "Time of dismissal": "10:30",
+     "Reason for dismissal": "Dentist appointment"
+    }
+   },
+   {
+    "title": "Aisha Khan",
+    "date": "@d+3",
+    "fields": {
+     "Student ID (SID)": "20481",
+     "Student name": "Aisha Khan",
+     "Grade": "Grade 8",
+     "Dismissal date": "@d+3",
+     "Time of dismissal": "12:15",
+     "Reason for dismissal": "Family event"
+    }
+   }
+  ],
+  "pickups": [
+   {
+    "title": "Omar Khan",
+    "fields": {
+     "Pickup person name": "Omar Khan",
+     "Mobile number": "0501234567",
+     "Relation": "Father"
+    }
+   }
+  ]
+ }
+}

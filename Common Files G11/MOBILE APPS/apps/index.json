@@ -1,0 +1,16 @@
+{
+ "apps": [
+  {
+   "id": "school-app-1",
+   "title": "School App-1",
+   "description": "A nine-module study app for school students: welcome screen, homework, timetable, reminders, quiz, study helper, achievements, library and cyber safety.",
+   "file": "apps/school-app-1/app.json"
+  },
+  {
+   "id": "student-dismissal-app",
+   "title": "Student Dismissal App",
+   "description": "An eight-module school app: student details, dismissal request with a calendar, my requests, gate slip, pickup people, a dismissal helper and gate safety.",
+   "file": "apps/student-dismissal-app/app.json"
+  }
+ ]
+}

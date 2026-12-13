@@ -1,0 +1,130 @@
+{
+ "module": "d7",
+ "title": "Dismissal Helper",
+ "subtitle": "A chat helper that answers dismissal questions from keyword rules.",
+ "nodes": [
+  {
+   "id": "start",
+   "type": "start",
+   "label": "Start Module 7"
+  },
+  {
+   "id": "a",
+   "type": "manual",
+   "label": "Drag a Header, type: Dismissal Helper",
+   "step": [
+    "d7-s1",
+    "d7-s2"
+   ]
+  },
+  {
+   "id": "b",
+   "type": "input",
+   "label": "Command: ADD TEXT (honest note)",
+   "step": "d7-s3"
+  },
+  {
+   "id": "c",
+   "type": "manual",
+   "label": "Drag a Chat helper into the Body",
+   "step": "d7-s4"
+  },
+  {
+   "id": "d",
+   "type": "input",
+   "label": "Command: ADD RULE \"time,late,early\" REPLY ...",
+   "step": "d7-s5"
+  },
+  {
+   "id": "e",
+   "type": "input",
+   "label": "Two more ADD RULE commands (slip, pickup)",
+   "step": "d7-s6"
+  },
+  {
+   "id": "f",
+   "type": "process",
+   "label": "Style the screen",
+   "step": "d7-style"
+  },
+  {
+   "id": "g",
+   "type": "subprocess",
+   "label": "Run Project and ask questions",
+   "step": "d7-s7"
+  },
+  {
+   "id": "q",
+   "type": "decision",
+   "label": "Does the question contain a keyword?"
+  },
+  {
+   "id": "n",
+   "type": "display",
+   "label": "Reply: I do not know that yet",
+   "rowWith": "q"
+  },
+  {
+   "id": "y",
+   "type": "display",
+   "label": "Show the reply from the matching rule"
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "label": "Module 7 complete: take the quiz"
+  }
+ ],
+ "edges": [
+  {
+   "from": "start",
+   "to": "a"
+  },
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "d"
+  },
+  {
+   "from": "d",
+   "to": "e"
+  },
+  {
+   "from": "e",
+   "to": "f"
+  },
+  {
+   "from": "f",
+   "to": "g"
+  },
+  {
+   "from": "g",
+   "to": "q"
+  },
+  {
+   "from": "q",
+   "to": "y",
+   "label": "Yes"
+  },
+  {
+   "from": "q",
+   "to": "n",
+   "label": "No"
+  },
+  {
+   "from": "n",
+   "to": "end"
+  },
+  {
+   "from": "y",
+   "to": "end"
+  }
+ ]
+}
